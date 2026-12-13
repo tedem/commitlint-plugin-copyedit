@@ -1,6 +1,6 @@
 {
   "name": "@tedem/commitlint-plugin-copyedit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "commitlint rules that keep commit messages tidy: the type fits the changed files, subjects start with a verb, names keep their spelling, code sits in backticks, and more",
   "keywords": [
     "commitlint",
