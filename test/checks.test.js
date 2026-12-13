@@ -54,6 +54,12 @@ describe('typeProblem', () => {
     expect(typeProblem('docs', [change('deploy/.env.production.example')])).toContain('deploy/.env.production.example');
   });
 
+  it('does not take a file without a diff for comments', () => {
+    expect(typeProblem('docs', [change('deploy/nginx.conf', '')])).toContain('deploy/nginx.conf');
+    expect(typeProblem('docs', [change('app/Support/Sitemap.php', '')])).toContain('app/Support/Sitemap.php');
+    expect(typeProblem('docs', [change('deploy/README.md', '')])).toBeNull();
+  });
+
   it('counts test runner config as tests', () => {
     for (const path of ['phpunit.xml', 'phpunit.xml.dist', 'vitest.config.ts', 'playwright.config.ts', 'jest.config.js']) {
       expect(typeProblem('test', [change(path)])).toBeNull();

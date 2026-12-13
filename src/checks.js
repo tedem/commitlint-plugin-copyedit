@@ -56,12 +56,16 @@ export function typeProblem(type, files, options = {}) {
   const server = kind('server');
   const comment = options.comment ?? defaults.COMMENT;
 
-  /** @param {string} diff The file's diff: every changed line is a comment, or blank. */
-  const onlyComments = (diff) =>
-    diff
-      .split('\n')
-      .filter((line) => /^[+-]/.test(line) && !/^(\+\+\+|---) /.test(line))
-      .every((line) => comment.test(line.slice(1).trim()));
+  /**
+   * @param {string} diff The file's diff: it changes lines, and every one is a comment, or blank.
+   *   An empty diff shows nothing, so it is not taken for comments: a file named in
+   *   `COMMIT_FILES` that has no change in the working tree, or a renamed file.
+   */
+  const onlyComments = (diff) => {
+    const changed = diff.split('\n').filter((line) => /^[+-]/.test(line) && !/^(\+\+\+|---) /.test(line));
+
+    return changed.length > 0 && changed.every((line) => comment.test(line.slice(1).trim()));
+  };
 
   const paths = files.map((file) => file.path);
   /** @param {(path: string) => boolean} allowed */
