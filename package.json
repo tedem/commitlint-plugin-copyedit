@@ -1,0 +1,78 @@
+{
+  "name": "@tedem/commitlint-plugin-copyedit",
+  "version": "0.1.0",
+  "description": "commitlint rules that keep commit messages tidy: the type fits the changed files, subjects start with a verb, names keep their spelling, code sits in backticks, and more",
+  "keywords": [
+    "commitlint",
+    "commitlint-plugin",
+    "commitlint-config",
+    "conventional-commits",
+    "commit-message",
+    "lint"
+  ],
+  "license": "MIT",
+  "author": "tedem",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tedem/commitlint-plugin-copyedit.git"
+  },
+  "homepage": "https://github.com/tedem/commitlint-plugin-copyedit#readme",
+  "bugs": "https://github.com/tedem/commitlint-plugin-copyedit/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./config": {
+      "types": "./types/config.d.ts",
+      "default": "./src/config.js"
+    },
+    "./config/strict": {
+      "types": "./types/config.d.ts",
+      "default": "./src/config-strict.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "files": [
+    "src",
+    "types"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "types:check": "tsc --noEmit",
+    "prepare": "husky",
+    "prepublishOnly": "npm run types:check && npm test"
+  },
+  "dependencies": {
+    "picomatch": "^4.0.7"
+  },
+  "peerDependencies": {
+    "@commitlint/cli": ">=19",
+    "@commitlint/config-conventional": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "@commitlint/cli": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/lint": "^21.3.0",
+    "@commitlint/load": "^21.3.0",
+    "@types/node": "^26.6.12",
+    "@types/picomatch": "^4.0.3",
+    "husky": "^9.1.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

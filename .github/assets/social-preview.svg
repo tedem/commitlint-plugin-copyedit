@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity="0.07"/>
+    </pattern>
+    <radialGradient id="glow" cx="1" cy="0" r="0.9">
+      <stop offset="0" stop-color="#7ee2a8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#7ee2a8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="640" fill="#0d1014"/>
+  <rect width="1280" height="640" fill="url(#dots)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <text x="80" y="112" font-size="28" fill="#6b7684" font-family="'JetBrains Mono', monospace">@tedem/commitlint-plugin-</text>
+  <text x="74" y="236" font-size="136" font-weight="700" fill="#e6edf3" font-family="'JetBrains Mono', monospace" letter-spacing="-2">copyedit</text>
+  <rect x="724.8" y="138" width="58" height="100" rx="4" fill="#7ee2a8"/>
+  <text x="1200" y="190" font-size="30" fill="#aab4c0" text-anchor="end" font-family="'JetBrains Mono', monospace">commit messages</text>
+  <text x="1200" y="232" font-size="30" fill="#aab4c0" text-anchor="end" font-family="'JetBrains Mono', monospace">that fit the change</text>
+
+  <rect x="56" y="300" width="1168" height="226" rx="18" fill="#151a21" stroke="#262d38" stroke-width="2"/>
+  <circle cx="98" cy="360" r="16" fill="none" stroke="#ff7b72" stroke-width="3"/>
+  <path d="M91 353 l14 14 M105 353 l-14 14" stroke="#ff7b72" stroke-width="3" stroke-linecap="round"/>
+  <text x="136" y="372" font-size="34" font-family="'JetBrains Mono', monospace" xml:space="preserve"><tspan fill="#6b7684">fix: </tspan><tspan fill="#e6edf3">fixed the colour of github button</tspan></text>
+    <path d="M238 382 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0" fill="none" stroke="#ff7b72" stroke-width="2" stroke-linecap="round"/>
+    <text x="289" y="412" font-size="17" fill="#ff7b72" text-anchor="middle" font-family="'JetBrains Mono', monospace">verb</text>
+    <path d="M360.4 382 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0" fill="none" stroke="#ff7b72" stroke-width="2" stroke-linecap="round"/>
+    <text x="391" y="412" font-size="17" fill="#ff7b72" text-anchor="middle" font-family="'JetBrains Mono', monospace">article</text>
+    <path d="M442 382 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0" fill="none" stroke="#ff7b72" stroke-width="2" stroke-linecap="round"/>
+    <text x="503.2" y="412" font-size="17" fill="#ff7b72" text-anchor="middle" font-family="'JetBrains Mono', monospace">British</text>
+    <path d="M646 382 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0 q3 4 6 0 q3 -4 6 0" fill="none" stroke="#ff7b72" stroke-width="2" stroke-linecap="round"/>
+    <text x="707.2" y="412" font-size="17" fill="#ff7b72" text-anchor="middle" font-family="'JetBrains Mono', monospace">spelling</text>
+  <line x1="80" y1="426" x2="1200" y2="426" stroke="#262d38" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <circle cx="98" cy="466" r="16" fill="none" stroke="#7ee2a8" stroke-width="3"/>
+  <path d="M90 466 l6 6 l11 -12" fill="none" stroke="#7ee2a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="136" y="478" font-size="34" font-family="'JetBrains Mono', monospace" xml:space="preserve"><tspan fill="#6b7684">fix: </tspan><tspan fill="#7ee2a8">use GitHub button color</tspan></text>
+  <text x="1188" y="372" font-size="20" fill="#ff7b72" text-anchor="end" font-family="'JetBrains Mono', monospace">4 problems</text>
+  <text x="1188" y="478" font-size="20" fill="#7ee2a8" text-anchor="end" font-family="'JetBrains Mono', monospace">passes</text>
+
+  <text x="80" y="590" font-size="20" fill="#6b7684" font-family="'JetBrains Mono', monospace" xml:space="preserve"><tspan fill="#aab4c0">type fits the files it changes</tspan>  ·  verbs  ·  names  ·  `code`  ·  origin  ·  US English</text>
+</svg>

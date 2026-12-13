@@ -1,0 +1,3 @@
+# Checks that must pass before code leaves this machine. Skip once with `git push --no-verify`.
+npm run types:check
+npm test

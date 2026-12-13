@@ -1,0 +1,21 @@
+name: New rule, option or default
+description: A check the rules miss, an option to adapt one, or a verb, name or spelling for the default lists.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change
+      description: For a default, the word and where it belongs (verbs, names, British spellings, code patterns).
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Messages it should pass and fail
+      render: text
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Why it fits most projects rather than one project's options.

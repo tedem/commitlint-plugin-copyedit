@@ -1,0 +1,44 @@
+name: Wrong result
+description: A rule fails a message it should pass, or passes one it should fail.
+labels: [bug]
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: Commit message
+      description: The whole message, as you wrote it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What commitlint says
+      description: Its output, or "passes".
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Changed files
+      description: For `type-fits-files` only, the output of `git diff --cached --name-only`.
+      render: text
+  - type: textarea
+    id: config
+    attributes:
+      label: commitlint config
+      description: Your `commitlint.config.js`, or the part of it for this rule.
+      render: js
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: This package, `@commitlint/cli` and Node.js.
+      placeholder: 0.1.0, 21.3.0, 24.4.0
