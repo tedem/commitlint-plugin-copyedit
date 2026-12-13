@@ -13,7 +13,7 @@ import {
 import { changedFiles, isFirstCommit } from './files.js';
 
 export * from './checks.js';
-export { changedFiles, isFirstCommit, matcher } from './files.js';
+export { changedFiles, commitRef, isFirstCommit, matcher } from './files.js';
 export * as defaults from './defaults.js';
 
 /** @typedef {import('../types/index.js').RuleOutcome} RuleOutcome */

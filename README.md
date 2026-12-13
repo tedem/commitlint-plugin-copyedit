@@ -126,7 +126,23 @@ The rule reads the staged files (`git diff --cached`). Before anything is staged
 echo "fix: keep crawlers off mix pages" | COMMIT_FILES="app/Http/Controllers/RobotsController.php" npx commitlint
 ```
 
-The first commit of a repository passes whatever its type: it adds everything, so no type fits its files (`chore: initial commit` and `feat: initial commit` both pass). Outside a repository, or with no changes at all, the rule passes too: there is nothing to judge. It also passes when commitlint lints old commits (`--from`), since it judges the files staged now, not those of the commit; turn it off there if your CI lints a range.
+To check the message of a commit already made, name the commit in `COMMIT_REF`. The rule then reads that commit's own files and diffs, before anything staged or named in `COMMIT_FILES`; a name that is no commit stops commitlint with an error:
+
+```bash
+git log -1 --format=%B 2564057 | COMMIT_REF=2564057 npx commitlint
+```
+
+So a whole history can be checked, one commit at a time:
+
+```bash
+for commit in $(git rev-list --reverse HEAD); do
+  git log -1 --format=%B "$commit" | COMMIT_REF="$commit" npx commitlint || echo "in $commit"
+done
+```
+
+A merge is judged by what it brings to its first parent, and a rename as a deleted and an added file.
+
+The first commit of a repository passes whatever its type: it adds everything, so no type fits its files (`chore: initial commit` and `feat: initial commit` both pass). With `COMMIT_REF`, so does a commit without a parent. Outside a repository, or with no changes at all, the rule passes too: there is nothing to judge. Without `COMMIT_REF`, it also passes when commitlint lints old commits (`--from`), since it judges the files staged now, not those of the commit; turn it off there if your CI lints a range, or check each commit with `COMMIT_REF` as above.
 
 ### `subject-starts-with-verb`
 

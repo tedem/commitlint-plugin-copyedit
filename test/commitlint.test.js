@@ -11,6 +11,7 @@ import { changedFiles, isFirstCommit } from '../src/index.js';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 let repo = '';
+let first = '';
 const cwd = process.cwd();
 
 /** @param {string[]} args */
@@ -48,14 +49,24 @@ beforeAll(() => {
   write('app/Models/Post.php');
   git('add', '.');
   git('commit', '-q', '-m', 'initial commit');
+  first = git('rev-parse', 'HEAD').trim();
   process.chdir(repo);
 });
 
 afterEach(() => {
-  git('reset', '-q', '--hard');
+  git('reset', '-q', '--hard', first);
   git('clean', '-qfd');
   delete process.env.COMMIT_FILES;
+  delete process.env.COMMIT_REF;
 });
+
+/** A commit that changes the model and adds notes, made on top of the first. */
+const commitWork = () => {
+  write('app/Models/Post.php', 'changed\n');
+  write('notes.txt');
+  git('add', '.');
+  git('commit', '-q', '-m', 'work');
+};
 
 afterAll(() => {
   process.chdir(cwd);
@@ -82,6 +93,25 @@ describe('changedFiles', () => {
     expect(changedFiles(repo).map((file) => file.path)).toEqual(['README.md']);
   });
 
+  it('reads the commit named in COMMIT_REF before anything else', () => {
+    commitWork();
+    write('README.md', 'staged\n');
+    git('add', 'README.md');
+    process.env.COMMIT_FILES = 'README.md';
+    process.env.COMMIT_REF = 'HEAD';
+
+    const files = changedFiles(repo);
+
+    expect(files.map((file) => file.path)).toEqual(['app/Models/Post.php', 'notes.txt']);
+    expect(files[0]?.diff).toContain('+changed');
+  });
+
+  it('refuses a COMMIT_REF that names no commit', () => {
+    process.env.COMMIT_REF = 'no-such-commit';
+
+    expect(() => changedFiles(repo)).toThrow('COMMIT_REF names no commit: no-such-commit');
+  });
+
   it('finds nothing outside a repository', () => {
     expect(changedFiles(tmpdir())).toEqual([]);
   });
@@ -97,6 +127,12 @@ describe('isFirstCommit', () => {
       expect(isFirstCommit(fresh)).toBe(true);
       expect(isFirstCommit(repo)).toBe(false);
       expect(isFirstCommit(tmpdir())).toBe(false);
+
+      commitWork();
+      process.env.COMMIT_REF = first;
+      expect(isFirstCommit(repo)).toBe(true);
+      process.env.COMMIT_REF = 'HEAD';
+      expect(isFirstCommit(repo)).toBe(false);
     } finally {
       rmSync(fresh, { recursive: true, force: true });
     }
@@ -183,5 +219,16 @@ describe('the presets', () => {
     process.env.COMMIT_FILES = 'app/Models/Post.php';
 
     expect(await errors('docs: update notes', config)).toEqual(['type-fits-files']);
+  });
+
+  it('check a commit already made, named in COMMIT_REF', async () => {
+    commitWork();
+    process.env.COMMIT_REF = 'HEAD';
+
+    expect(await errors('docs: update notes', config)).toEqual(['type-fits-files']);
+    expect(await errors('feat: add notes to posts', config)).toEqual([]);
+
+    process.env.COMMIT_REF = first;
+    expect(await errors('docs: initial commit', config)).toEqual([]);
   });
 });

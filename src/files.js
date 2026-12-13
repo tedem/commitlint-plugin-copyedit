@@ -26,8 +26,35 @@ export function matcher(patterns) {
 }
 
 /**
- * Whether the commit is the repository's first: inside a repository that has no commit yet.
- * The first commit adds everything, so no type fits its files.
+ * The commit named in `COMMIT_REF`, whose own files are judged instead of the staged ones: to
+ * check the message of a commit already made. Throws when the name is not a commit, so a typo
+ * does not pass unseen.
+ *
+ * @param {string} [cwd] The repository; the current directory by default.
+ * @returns {string | null} The commit's full hash, or null when `COMMIT_REF` is not set.
+ */
+export function commitRef(cwd) {
+  const ref = (process.env.COMMIT_REF ?? '').trim();
+
+  if (ref === '') {
+    return null;
+  }
+
+  try {
+    return execFileSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {
+      cwd,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+  } catch {
+    throw new Error(`COMMIT_REF names no commit: ${ref}`);
+  }
+}
+
+/**
+ * Whether the commit is the repository's first: inside a repository that has no commit yet, or,
+ * with `COMMIT_REF`, a commit without a parent. The first commit adds everything, so no type
+ * fits its files.
  *
  * @param {string} [cwd] The repository; the current directory by default.
  * @returns {boolean}
@@ -42,6 +69,18 @@ export function isFirstCommit(cwd) {
     return false;
   }
 
+  const ref = commitRef(cwd);
+
+  if (ref !== null) {
+    try {
+      git('rev-parse', '--verify', '--quiet', `${ref}^`);
+
+      return false;
+    } catch {
+      return true;
+    }
+  }
+
   try {
     git('rev-parse', '--verify', '--quiet', 'HEAD');
 
@@ -52,13 +91,16 @@ export function isFirstCommit(cwd) {
 }
 
 /**
- * The files the commit changes, with their diffs: those staged, or, before anything is
- * staged, those named in `COMMIT_FILES` (space-separated) or every change in the working tree.
+ * The files the commit changes, with their diffs: those of the commit named in `COMMIT_REF`;
+ * else those staged, or, before anything is staged, those named in `COMMIT_FILES`
+ * (space-separated) or every change in the working tree.
  *
  * @param {string} [cwd] The repository; the current directory by default.
  * @returns {ChangedFile[]}
  */
 export function changedFiles(cwd) {
+  const ref = commitRef(cwd);
+
   /** @param {string[]} args */
   const git = (...args) =>
     execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
@@ -66,6 +108,15 @@ export function changedFiles(cwd) {
   const lines = (output) => output.split('\n').filter(Boolean);
 
   try {
+    if (ref !== null) {
+      // A merge is judged by what it brings to its first parent; a rename as a deleted and an
+      // added file, so both paths are judged.
+      /** @param {string[]} args */
+      const show = (...args) => git('show', '--format=', '--no-renames', '--diff-merges=first-parent', ...args);
+
+      return lines(show('--name-only', ref)).map((path) => ({ path, diff: show(ref, '--', path) }));
+    }
+
     const staged = lines(git('diff', '--cached', '--name-only'));
 
     if (staged.length > 0) {

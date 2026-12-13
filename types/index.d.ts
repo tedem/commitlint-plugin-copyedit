@@ -118,6 +118,7 @@ export function articleProblem(subject: string, options?: SubjectNoArticlesOptio
 export function britishProblem(text: string, options?: AmericanEnglishOptions): string | null;
 export function breakingProblem(header: string, raw: string): string | null;
 export function changedFiles(cwd?: string): ChangedFile[];
+export function commitRef(cwd?: string): string | null;
 export function isFirstCommit(cwd?: string): boolean;
 export function matcher(patterns: Pattern[]): (path: string) => boolean;
 export function prose(text: string): string;
