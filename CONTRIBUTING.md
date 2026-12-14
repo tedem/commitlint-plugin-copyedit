@@ -138,20 +138,21 @@ Before `1.0.0`, a breaking change raises the minor version (`0.2.0` → `0.3.0`)
 
 The message names the kinds of change in the release, always in this order:
 
-| Kind             | Commits                                 | In the message   |
-| ---------------- | --------------------------------------- | ---------------- |
-| Breaking changes | `!` and a `BREAKING CHANGE:` footer     | Breaking changes |
-| Features         | `feat`                                  | features         |
-| Changes          | `perf`, `refactor`                      | changes          |
-| Fixes            | `fix`                                   | fixes            |
+| Kind     | Commits            | In the message |
+| -------- | ------------------ | -------------- |
+| Features | `feat`             | features       |
+| Changes  | `perf`, `refactor` | changes        |
+| Fixes    | `fix`              | fixes          |
+
+A breaking change is not named: the version says there is one, and the release notes say what breaks. It counts as the kind of its commit (`feat!` as a feature).
 
 `docs`, `test`, `style`, `build`, `ci` and `chore` commits do not count: they leave the package as it works.
 
 - A capital letter first, and no trailing period.
 - The first release: `Initial release`
 - One kind: `Features only`, `Changes only`, `Fixes only`
-- Two kinds: `Features and fixes`
-- Three or more: `Features, changes, and fixes`, `Breaking changes, features, and fixes`
+- Two kinds: `Features and fixes`, `Changes and fixes`
+- Three kinds: `Features, changes, and fixes`
 
 ```bash
 git tag -s v0.2.0 -m "Features and fixes"
