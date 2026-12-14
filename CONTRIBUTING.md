@@ -119,3 +119,41 @@ feat!: rename `extra` option to `add`
 BREAKING CHANGE: rename `extra` to `add` in the options
 of each rule.
 ```
+
+## Releases
+
+Each release is a signed tag named after the version (`v0.2.0`) on the commit `build: release 0.2.0`. The tag message says what kind of changes the release holds, not what each one is: that is in the commits and the GitHub release notes.
+
+### Version
+
+| Version | When                                                     | Example           |
+| ------- | -------------------------------------------------------- | ----------------- |
+| major   | A breaking change                                        | `1.4.2` → `2.0.0` |
+| minor   | A feature, and no breaking change                        | `0.2.0` → `0.3.0` |
+| patch   | Only changes and fixes                                   | `0.2.0` → `0.2.1` |
+
+Before `1.0.0`, a breaking change raises the minor version (`0.2.0` → `0.3.0`).
+
+### Tag message
+
+The message names the kinds of change in the release, always in this order:
+
+| Kind             | Commits                                 | In the message   |
+| ---------------- | --------------------------------------- | ---------------- |
+| Breaking changes | `!` and a `BREAKING CHANGE:` footer     | Breaking changes |
+| Features         | `feat`                                  | features         |
+| Changes          | `perf`, `refactor`                      | changes          |
+| Fixes            | `fix`                                   | fixes            |
+
+`docs`, `test`, `style`, `build`, `ci` and `chore` commits do not count: they leave the package as it works.
+
+- A capital letter first, and no trailing period.
+- The first release: `Initial release`
+- One kind: `Features only`, `Changes only`, `Fixes only`
+- Two kinds: `Features and fixes`
+- Three or more: `Features, changes, and fixes`, `Breaking changes, features, and fixes`
+
+```bash
+git tag -s v0.2.0 -m "Features and fixes"
+git push origin v0.2.0
+```
