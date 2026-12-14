@@ -124,15 +124,21 @@ of each rule.
 
 Each release is a signed tag named after the version (`v0.2.0`) on the commit `build: release 0.2.0`. The tag message says what kind of changes the release holds, not what each one is: that is in the commits and the GitHub release notes.
 
+The release commit changes only these files:
+
+- `package.json` and `package-lock.json`: `version`
+
+`commitlint.config.js` counts these as release files, so `build` fits them.
+
 ### Version
 
-| Version | When                                                     | Example           |
-| ------- | -------------------------------------------------------- | ----------------- |
-| major   | A breaking change                                        | `1.4.2` → `2.0.0` |
-| minor   | A feature, and no breaking change                        | `0.2.0` → `0.3.0` |
-| patch   | Only changes and fixes                                   | `0.2.0` → `0.2.1` |
+| Version | When                              | Example           |
+| ------- | --------------------------------- | ----------------- |
+| major   | A breaking change                 | `1.4.2` → `2.0.0` |
+| minor   | A feature, and no breaking change | `0.2.0` → `0.3.0` |
+| patch   | Only changes and fixes            | `0.2.0` → `0.2.1` |
 
-Before `1.0.0`, a breaking change raises the minor version (`0.2.0` → `0.3.0`).
+A breaking change is one a config has to change for: a removed or renamed rule or option. Before `1.0.0`, it raises the minor version (`0.2.0` → `0.3.0`).
 
 ### Tag message
 
@@ -155,6 +161,20 @@ A breaking change is not named: the version says there is one, and the release n
 - Three kinds: `Features, changes, and fixes`
 
 ```bash
-git tag -s v0.2.0 -m "Features and fixes"
-git push origin v0.2.0
+git tag -s v0.3.0 -m "Features and fixes"
+git push origin v0.3.0
+```
+
+The package on npm is published from the tagged commit; `prepublishOnly` runs the type check and the tests first:
+
+```bash
+npm publish
+```
+
+### GitHub release
+
+The release is named after its tag (`v0.3.0`), with nothing before or after it. Its notes say what changed for someone using the package, under "New" and "Fixed" headings, followed by the "Full Changelog" link. It has no download: the package is on npm.
+
+```bash
+gh release create v0.3.0 --verify-tag --title "v0.3.0" --notes-file "$TMPDIR/release-notes-0.3.0.md"
 ```
